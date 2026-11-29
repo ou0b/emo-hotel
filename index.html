@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>情緒飯店 - Emotion Hotel</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #1a252f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 保持 16:9 比例，居中且滿版顯示，滑鼠座標 100% 精準對齊 */
+        canvas.emscripten {
+            border: 0px none;
+            background-color: #000;
+            display: block;
+            width: 100vw;
+            height: 56.25vw; /* 16:9 */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+    <script type='text/javascript'>
+        var Module = {
+            preRun: [],
+            postRun: [],
+            print: function(text) { console.log(text); },
+            printErr: function(text) { console.error(text); },
+            canvas: (function() {
+                var canvas = document.getElementById('canvas');
+                return canvas;
+            })()
+        };
+    </script>
+    <script async type="text/javascript" src="index.js"></script>
+</body>
+</html>
